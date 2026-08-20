@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akesis Especialidades Médicas | Clínica Integral</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconos profesionales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        akesis: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            dark: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- ==================== VISTA: SITIO PÚBLICO ==================== -->
+    <div id="view-public" class="flex flex-col min-h-screen">
+        <!-- Barra de Navegación Pública -->
+        <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="router('public-home')">
+                    <div class="w-10 h-10 rounded-xl bg-akesis-700 flex items-center justify-center text-white shadow-md shadow-akesis-700/20">
+                        <i class="fa-solid fa-staff-snake text-lg"></i>
+                    </div>
+                    <div>
+                        <span id="nav-clinic-name" class="text-xl font-bold tracking-tight text-slate-900 block leading-none">Akesis</span>
+                        <span class="text-xs font-medium text-akesis-700 tracking-wider uppercase mt-1 block">Especialidades Médicas</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#inicio" onclick="router('public-home')" class="hover:text-akesis-700 transition">Inicio</a>
+                    <a href="#especialidades" onclick="router('public-home'); scrollToSection('especialidades')" class="hover:text-akesis-700 transition">Especialidades</a>
+                    <a href="#clinica" onclick="router('public-home'); scrollToSection('clinica')" class="hover:text-akesis-700 transition">La Clínica</a>
+                    <a href="#contacto" onclick="router('public-home'); scrollToSection('contacto')" class="hover:text-akesis-700 transition">Contacto</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button onclick="router('login')" class="inline-flex items-center space-x-2 text-sm font-semibold text-akesis-700 bg-akesis-50 px-4 py-2.5 rounded-xl hover:bg-akesis-100 transition border border-akesis-200">
+                        <i class="fa-solid fa-lock text-xs"></i>
+                        <span>Acceso Staff</span>
+                    </button>
+                    <a href="#contacto" onclick="scrollToSection('contacto')" class="hidden sm:inline-flex items-center space-x-2 text-sm font-semibold text-white bg-akesis-700 px-5 py-2.5 rounded-xl hover:bg-akesis-800 transition shadow-lg shadow-akesis-700/20">
+                        <i class="fa-regular fa-calendar-check text-xs"></i>
+                        <span>Agendar Consulta</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido Dinámico Público -->
+        <main class="flex-grow">
+            <!-- Hero Principal -->
+            <section id="inicio" class="relative pt-20 pb-28 md:pt-32 md:pb-40 overflow-hidden bg-gradient-to-b from-akesis-50/50 via-white to-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center space-x-2 bg-akesis-100/80 text-akesis-800 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase">
+                                <i class="fa-solid fa-shield-heart text-akesis-700"></i>
+                                <span>Excelencia Médica Integral</span>
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1]">
+                                Múltiples especialidades, <span class="text-akesis-700">un solo nivel de excelencia.</span>
+                            </h1>
+                            <p class="text-lg text-slate-600 max-w-2xl font-normal leading-relaxed">
+                                Reunimos a profesionales de alta especialidad bajo una misma institución clínica, ofreciendo un enfoque multidisciplinario, diagnóstico preciso y atención personalizada en un entorno moderno y seguro.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                                <a href="#especialidades" onclick="scrollToSection('especialidades')" class="inline-flex items-center justify-center space-x-3 bg-akesis-700 text-white font-semibold px-7 py-4 rounded-xl hover:bg-akesis-800 transition shadow-xl shadow-akesis-700/20">
+                                    <span>Conocer especialidades</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </a>
+                                <a href="#contacto" onclick="scrollToSection('contacto')" class="inline-flex items-center justify-center space-x-3 bg-white text-slate-700 border border-slate-200 font-semibold px-7 py-4 rounded-xl hover:bg-slate-50 transition">
+                                    <i class="fa-regular fa-calendar-days text-akesis-700"></i>
+                                    <span>Agendar consulta</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="relative">
+                                <div class="absolute -inset-1.5 bg-gradient-to-r from-akesis-600 to-emerald-400 rounded-3xl blur-xl opacity-20"></div>
+                                <div class="relative bg-white p-4 rounded-3xl border border-slate-100 shadow-2xl">
+                                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800" alt="Clínica Akesis" class="rounded-2xl object-cover w-full h-[400px]">
+                                    <div class="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-md p-4 rounded-2xl border border-white/20 shadow-lg flex items-center space-x-4">
+                                        <div class="w-12 h-12 rounded-xl bg-akesis-700 text-white flex items-center justify-center text-xl shrink-0">
+                                            <i class="fa-solid fa-user-doctor"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-akesis-700 uppercase tracking-wider">Staff Certificado</p>
+                                            <p class="text-sm font-bold text-slate-900">Especialistas con cédula y aval académico</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Especialidades (Dinámica) -->
+            <section id="especialidades" class="py-24 bg-slate-50/50 border-t border-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                        <h2 class="text-xs font-bold text-akesis-700 tracking-widest uppercase">Nuestra Experiencia</h2>
+                        <h3 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Especialidades Médicas</h3>
+                        <p class="text-slate-600 text-base">Conoce a nuestros médicos especialistas disponibles para tu atención integral.</p>
+                    </div>
+                    <div id="public-specialists-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Generado dinámicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección La Clínica -->
+            <section id="clinica" class="py-24 bg-white border-t border-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-6">
+                            <span class="text-xs font-bold text-akesis-700 tracking-widest uppercase">Institución de Vanguardia</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Un concepto clínico superior</h2>
+                            <p id="clinic-desc-public" class="text-slate-600 leading-relaxed">
+                                Akesis Especialidades Médicas nace con la visión de centralizar la atención médica especializada bajo rigurosos estándares de calidad internacional. Contamos con instalaciones diseñadas para el confort y seguridad del paciente, integrando múltiples disciplinas clínicas sin necesidad de trasladarse a distintos puntos.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6 pt-4">
+                                <div class="border-l-2 border-akesis-700 pl-4">
+                                    <p class="text-2xl font-bold text-slate-900">+15</p>
+                                    <p class="text-sm text-slate-600 font-medium">Especialidades Clínicas</p>
+                                </div>
+                                <div class="border-l-2 border-akesis-700 pl-4">
+                                    <p class="text-2xl font-bold text-slate-900">100%</p>
+                                    <p class="text-sm text-slate-600 font-medium">Médicos Certificados</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600" alt="Instalaciones Akesis" class="rounded-2xl object-cover h-64 w-full shadow-md">
+                                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=600" alt="Consultorio Akesis" class="rounded-2xl object-cover h-64 w-full shadow-md mt-8">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Contacto -->
+            <section id="contacto" class="py-24 bg-slate-900 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div class="space-y-6">
+                            <span class="text-xs font-bold text-emerald-400 tracking-widest uppercase">Estamos a tu disposición</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Contacto e Información</h2>
+                            <p class="text-slate-400">Comunícate con nuestra recepción central para agendar tu cita o resolver dudas sobre nuestros servicios especializados.</p>
+                            <div class="space-y-4 pt-4 text-slate-300">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 rounded-xl bg-akesis-700/30 text-emerald-400 flex items-center justify-center shrink-0 border border-akesis-700/50">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-medium uppercase">Dirección</p>
+                                        <p id="info-address" class="text-sm font-semibold">Av. Insurgentes Sur 1602, Ciudad de México</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 rounded-xl bg-akesis-700/30 text-emerald-400 flex items-center justify-center shrink-0 border border-akesis-700/50">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-medium uppercase">Teléfono y WhatsApp</p>
+                                        <p id="info-phone" class="text-sm font-semibold">+52 (55) 5555-AKESIS</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 rounded-xl bg-akesis-700/30 text-emerald-400 flex items-center justify-center shrink-0 border border-akesis-700/50">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-medium uppercase">Correo Electrónico</p>
+                                        <p id="info-email" class="text-sm font-semibold">contacto@akesis.med</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 space-y-6">
+                            <h3 class="text-xl font-bold">Solicitar Información o Cita</h3>
+                            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1 uppercase">Nombre completo</label>
+                                    <input type="text" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-akesis-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1 uppercase">Teléfono de contacto</label>
+                                    <input type="tel" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-akesis-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1 uppercase">Especialidad de interés</label>
+                                    <select id="contact-specialty-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-akesis-600">
+                                        <!-- Dinámico -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1 uppercase">Mensaje o motivo</label>
+                                    <textarea rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-akesis-600"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-akesis-700 hover:bg-akesis-600 text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-akesis-700/20">
+                                    Enviar solicitud
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 text-sm">
+                <p id="footer-clinic-name">&copy; 2026 Akesis Especialidades Médicas. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition">Aviso de Privacidad</a>
+                    <a href="#" class="hover:text-white transition">Términos del Servicio</a>
+                    <a href="#" onclick="router('login'); return false;" class="hover:text-emerald-400 transition">Acceso Sistema</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== VISTA: PERFIL PÚBLICO INDIVIDUAL ==================== -->
+    <div id="view-profile" class="hidden flex flex-col min-h-screen bg-slate-50">
+        <header class="bg-white border-b border-slate-100 py-4">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                <button onclick="router('public-home')" class="inline-flex items-center space-x-2 text-sm font-semibold text-slate-600 hover:text-akesis-700 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Regresar al inicio</span>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-akesis-700 flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-staff-snake"></i>
+                    </div>
+                    <span class="font-bold text-slate-900 text-sm">Akesis Perfil Profesional</span>
+                </div>
+            </div>
+        </header>
+        <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div id="profile-detail-container" class="space-y-8">
+                <!-- Inyectado dinámicamente -->
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== VISTA: LOGIN ==================== -->
+    <div id="view-login" class="hidden min-h-screen bg-slate-900 flex items-center justify-center px-4">
+        <div class="max-w-md w-full bg-slate-800 rounded-3xl border border-slate-700 p-8 shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-akesis-700 text-white flex items-center justify-center text-xl mx-auto shadow-lg shadow-akesis-700/30">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white">Acceso al Sistema</h2>
+                <p class="text-xs text-slate-400">Introduce tus credenciales institucionales</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Usuario</label>
+                    <input type="text" id="login-username" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-akesis-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Contraseña</label>
+                    <input type="password" id="login-password" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-akesis-600">
+                </div>
+                <div id="login-error" class="hidden text-xs text-red-400 bg-red-950/50 p-3 rounded-xl border border-red-900/50"></div>
+                <button type="submit" class="w-full bg-akesis-700 hover:bg-akesis-600 text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-akesis-700/20">
+                    Iniciar Sesión
+                </button>
+            </form>
+            <div class="text-center pt-2">
+                <button onclick="router('public-home')" class="text-xs text-slate-400 hover:text-white transition">
+                    &larr; Volver al sitio público de Akesis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VISTA: PANEL MASTER / ADMINISTRADOR ==================== -->
+    <div id="view-master" class="hidden min-h-screen bg-slate-50 flex flex-col">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-akesis-700 text-white flex items-center justify-center font-bold">A</div>
+                    <div>
+                        <span class="text-sm font-bold text-slate-900 block leading-none">Panel Master Admin</span>
+                        <span class="text-[10px] text-akesis-700 font-semibold uppercase tracking-wider">Akesis Control Total</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openClinicConfigModal()" class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-gear mr-1"></i> Configurar Clínica
+                    </button>
+                    <button onclick="logout()" class="text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 px-3.5 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow space-y-8">
+            <!-- Estadísticas Master -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Total Especialistas</p>
+                    <p id="stat-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Activos</p>
+                    <p id="stat-active" class="text-2xl font-bold text-akesis-700 mt-1">0</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Inactivos</p>
+                    <p id="stat-inactive" class="text-2xl font-bold text-slate-400 mt-1">0</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Perfiles Completos</p>
+                    <p id="stat-complete" class="text-2xl font-bold text-blue-600 mt-1">0</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Perfiles Pendientes</p>
+                    <p id="stat-pending" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Gestión de Especialistas -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Directorio de Especialistas</h3>
+                        <p class="text-xs text-slate-500">Administra usuarios médicos, estados y perfiles de la clínica.</p>
+                    </div>
+                    <button onclick="openSpecialistModal()" class="inline-flex items-center space-x-2 bg-akesis-700 hover:bg-akesis-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition shadow-md shadow-akesis-700/20">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                        <span>+ Nuevo especialista</span>
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                                <th class="py-4 px-6">Profesional</th>
+                                <th class="py-4 px-6">Especialidad</th>
+                                <th class="py-4 px-6">Usuario</th>
+                                <th class="py-4 px-6">Estado</th>
+                                <th class="py-4 px-6">Completitud</th>
+                                <th class="py-4 px-6 text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="master-specialists-table" class="divide-y divide-slate-100 text-sm">
+                            <!-- Dinámico -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== VISTA: PANEL MÉDICO ==================== -->
+    <div id="view-doctor" class="hidden min-h-screen bg-slate-50 flex flex-col">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div id="doctor-top-avatar" class="w-9 h-9 rounded-xl bg-akesis-700 text-white flex items-center justify-center font-bold overflow-hidden">
+                        <!-- Inicial o Foto -->
+                    </div>
+                    <div>
+                        <span id="doctor-top-name" class="text-sm font-bold text-slate-900 block leading-none">Nombre Médico</span>
+                        <span id="doctor-top-spec" class="text-[10px] text-akesis-700 font-semibold uppercase tracking-wider">Especialidad</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openPasswordModal()" class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-key mr-1"></i> Cambiar Contraseña
+                    </button>
+                    <button onclick="logout()" class="text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 px-3.5 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+            <div id="doctor-temp-password-banner" class="hidden mb-6 bg-amber-50 border border-amber-200 p-4 rounded-2xl flex items-center justify-between text-amber-800 text-sm">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg"></i>
+                    <span><strong>Aviso:</strong> Tu contraseña fue asignada por el administrador. Te recomendamos actualizarla por seguridad.</span>
+                </div>
+                <button onclick="openPasswordModal()" class="underline font-semibold text-xs bg-amber-100 hover:bg-amber-200 px-3 py-1.5 rounded-lg transition">Actualizar ahora</button>
+            </div>
+
+            <form id="doctor-profile-form" onsubmit="saveDoctorProfile(event)" class="space-y-8">
+                <!-- Información Personal y Profesional -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-4">Información Profesional</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nombre completo</label>
+                            <input type="text" id="doc-nombre" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Especialidad</label>
+                            <input type="text" id="doc-especialidad" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Subespecialidad</label>
+                            <input type="text" id="doc-subespecialidad" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Años de Experiencia</label>
+                            <input type="text" id="doc-experiencia" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Ej. 12 años">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">URL Fotografía Profesional</label>
+                            <input type="url" id="doc-fotografia" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="https://ejemplo.com/foto.jpg">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Biografía</label>
+                            <textarea id="doc-biografia" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Descripción de trayectoria académica y profesional..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documentación Legal y Regulatoria -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-4">Documentación Profesional y Regulatoria</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Cédula Profesional (Número)</label>
+                            <input type="text" id="doc-cedula" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Número de cédula">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Aviso de Funcionamiento (Número)</label>
+                            <input type="text" id="doc-aviso-func" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Número de aviso">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Permiso de Publicidad (Número)</label>
+                            <input type="text" id="doc-permiso-pub" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Número de permiso sanitario">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servicios y Horarios -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-4">Servicios y Horarios de Atención</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Servicios Ofrecidos (separados por coma)</label>
+                            <input type="text" id="doc-servicios" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Ej. Consulta general, Endoscopia, Ultrasonido">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Horarios de Atención</label>
+                            <input type="text" id="doc-horarios" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Ej. Lunes a Viernes 09:00 - 17:00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacto e Información Adicional -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-4">Contacto Directo</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Teléfono</label>
+                            <input type="text" id="doc-telefono" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">WhatsApp</label>
+                            <input type="text" id="doc-whatsapp" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Correo Electrónico</label>
+                            <input type="email" id="doc-correo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Información Adicional / Notas</label>
+                            <textarea id="doc-info-adicional" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4 pb-12">
+                    <button type="submit" class="bg-akesis-700 hover:bg-akesis-800 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-akesis-700/20 transition">
+                        Guardar Cambios del Perfil
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- ==================== MODALES (MASTER Y CONTRASEÑA) ==================== -->
+    <!-- Modal Crear/Editar Especialista (Master) -->
+    <div id="modal-specialist" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h3 id="modal-specialist-title" class="text-xl font-bold text-slate-900">Nuevo Especialista</h3>
+                <button onclick="closeSpecialistModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-specialist" onsubmit="saveSpecialist(event)" class="space-y-4">
+                <input type="hidden" id="spec-edit-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nombre completo</label>
+                    <input type="text" id="spec-nombre" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Especialidad</label>
+                        <input type="text" id="spec-especialidad" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="Ej. Cardiología">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Subespecialidad</label>
+                        <input type="text" id="spec-subespecialidad" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Usuario</label>
+                        <input type="text" id="spec-username" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Contraseña Temporal</label>
+                        <input type="text" id="spec-password" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">URL Fotografía</label>
+                    <input type="url" id="spec-fotografia" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none" placeholder="https://...">
+                </div>
+                <div class="flex items-center space-x-3 pt-2">
+                    <input type="checkbox" id="spec-activo" checked class="w-4 h-4 text-akesis-700 rounded border-slate-300 focus:ring-akesis-600">
+                    <label for="spec-activo" class="text-sm font-medium text-slate-700">Perfil activo y visible públicamente</label>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeSpecialistModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancelar</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-akesis-700 text-sm font-semibold text-white hover:bg-akesis-800 shadow-md">Guardar Especialista</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Configuración General de la Clínica (Master) -->
+    <div id="modal-clinic" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h3 class="text-xl font-bold text-slate-900">Información General de la Clínica</h3>
+                <button onclick="closeClinicConfigModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="saveClinicConfig(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nombre de la Clínica</label>
+                    <input type="text" id="cfg-nombre" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Descripción General</label>
+                    <textarea id="cfg-descripcion" rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Dirección</label>
+                    <input type="text" id="cfg-direccion" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Teléfono</label>
+                        <input type="text" id="cfg-telefono" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Correo</label>
+                        <input type="email" id="cfg-correo" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeClinicConfigModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancelar</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-akesis-700 text-sm font-semibold text-white hover:bg-akesis-800 shadow-md">Guardar Configuración</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Cambio de Contraseña (Médico) -->
+    <div id="modal-password" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h3 class="text-xl font-bold text-slate-900">Actualizar Contraseña</h3>
+                <button onclick="closePasswordModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="updateDoctorPassword(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nueva Contraseña</label>
+                    <input type="password" id="new-password-input" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:bg-white focus:border-akesis-600 focus:outline-none">
+                </div>
+                <div class="flex justify-end space-x-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closePasswordModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancelar</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-akesis-700 text-sm font-semibold text-white hover:bg-akesis-800 shadow-md">Actualizar Contraseña</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // Estado Inicial por Defecto y Datos de Prueba Ficticios
+        const defaultClinicInfo = {
+            name: "Akesis Especialidades Médicas",
+            description: "Clínica integral que reúne múltiples especialidades médicas bajo una misma institución y marca, ofreciendo diagnóstico preciso y atención de vanguardia.",
+            address: "Av. Insurgentes Sur 1602, Ciudad de México",
+            phone: "+52 (55) 5555-AKESIS",
+            email: "contacto@akesis.med"
+        };
+
+        const defaultSpecialists = [
+            {
+                id: "spec_1",
+                username: "drcardenas",
+                password: "password123",
+                isTempPassword: false,
+                activo: true,
+                nombre: "Dr. Roberto Cárdenas Vega",
+                especialidad: "Cardiología",
+                subespecialidad: "Cardiología Intervencionista",
+                biografia: "Especialista en enfermedades cardiovasculares con más de 15 años de experiencia en centros médicos de alta especialidad. Miembro activo de la Sociedad Mexicana de Cardiología.",
+                experiencia: "15 años",
+                fotografia: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600",
+                cedula: "CED-8849302",
+                avisoFunc: "AVIS-2026-991",
+                permisoPub: "PERM-COFEPRIS-442",
+                servicios: "Consulta cardiológica, Ecocardiograma Doppler, Holter de 24 horas, Cateterismo cardíaco",
+                horarios: "Lunes y Miércoles 09:00 - 14:00 hrs",
+                telefono: "+52 55 1234 5678",
+                whatsapp: "+52 55 1234 5678",
+                correo: "r.cardenas@akesis.med",
+                infoAdicional: "Favor de presentarse 15 minutos antes de su cita con estudios previos si los hay."
+            },
+            {
+                id: "spec_2",
+                username: "dragomez",
+                password: "password123",
+                isTempPassword: true,
+                activo: true,
+                nombre: "Dra. Sofía Gómez Morales",
+                especialidad: "Pediatría",
+                subespecialidad: "Neurología Pediátrica",
+                biografia: "Dedicada al desarrollo integral infantil y atención neurológica especializada en pacientes pediátricos. Enfoque humano y científico.",
+                experiencia: "10 años",
+                fotografia: "https://images.unsplash.com/photo-1594824813572-46e336b998f8?auto=format&fit=crop&q=80&w=600",
+                cedula: "CED-9938201",
+                avisoFunc: "AVIS-2026-102",
+                permisoPub: "PERM-COFEPRIS-883",
+                servicios: "Consulta pediátrica integral, Evaluación del neurodesarrollo, Electroencefalograma",
+                horarios: "Martes y Jueves 10:00 - 18:00 hrs",
+                telefono: "+52 55 8765 4321",
+                whatsapp: "+52 55 8765 4321",
+                correo: "s.gomez@akesis.med",
+                infoAdicional: "Atención especializada con cita previa."
+            }
+        ];
+
+        // Inicialización de LocalStorage si está vacío
+        if (!localStorage.getItem('akesis_clinic')) {
+            localStorage.setItem('akesis_clinic', JSON.stringify(defaultClinicInfo));
+        }
+        if (!localStorage.getItem('akesis_specialists')) {
+            localStorage.setItem('akesis_specialists', JSON.stringify(defaultSpecialists));
+        }
+
+        let currentUser = JSON.parse(localStorage.getItem('akesis_current_user')) || null;
+
+        // Router Principal
+        function router(viewId, param = null) {
+            document.getElementById('view-public').classList.add('hidden');
+            document.getElementById('view-profile').classList.add('hidden');
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-master').classList.add('hidden');
+            document.getElementById('view-doctor').classList.add('hidden');
+
+            window.scrollTo(0, 0);
+
+            if (viewId === 'public-home') {
+                document.getElementById('view-public').classList.remove('hidden');
+                renderPublicSite();
+            } else if (viewId === 'profile') {
+                document.getElementById('view-profile').classList.remove('hidden');
+                renderPublicProfile(param);
+            } else if (viewId === 'login') {
+                document.getElementById('view-login').classList.remove('hidden');
+            } else if (viewId === 'master') {
+                document.getElementById('view-master').classList.remove('hidden');
+                renderMasterDashboard();
+            } else if (viewId === 'doctor') {
+                document.getElementById('view-doctor').classList.remove('hidden');
+                renderDoctorPanel();
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- RENDERIZADO SITIO PÚBLICO ---
+        function renderPublicSite() {
+            const clinic = JSON.parse(localStorage.getItem('akesis_clinic'));
+            const specialists = JSON.parse(localStorage.getItem('akesis_specialists')).filter(s => s.activo);
+
+            document.getElementById('nav-clinic-name').textContent = clinic.name;
+            document.getElementById('clinic-desc-public').textContent = clinic.description;
+            document.getElementById('info-address').textContent = clinic.address;
+            document.getElementById('info-phone').textContent = `${clinic.phone} / ${clinic.email}`;
+            document.getElementById('info-email').textContent = clinic.email;
+            document.getElementById('footer-clinic-name').textContent = `© 2026 ${clinic.name}. Todos los derechos reservados.`;
+
+            // Grid de Especialistas Públicos
+            const grid = document.getElementById('public-specialists-grid');
+            grid.innerHTML = '';
+
+            if (specialists.length === 0) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-12 text-slate-400">No hay especialistas activos en este momento.</div>`;
+            } else {
+                specialists.forEach(doc => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl transition overflow-hidden flex flex-col";
+                    card.innerHTML = `
+                        <div class="h-64 overflow-hidden bg-slate-100 relative">
+                            <img src="${doc.fotografia || 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600'}" alt="${doc.nombre}" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-akesis-800 text-xs font-semibold px-3 py-1 rounded-full shadow">
+                                ${doc.especialidad}
+                            </span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow space-y-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-900">${doc.nombre}</h4>
+                                <p class="text-xs font-semibold text-akesis-700 uppercase mt-1">${doc.subespecialidad || doc.especialidad}</p>
+                            </div>
+                            <p class="text-sm text-slate-600 line-clamp-2">${doc.biografia || 'Especialista certificado enfocado en la atención clínica integral de alta calidad.'}</p>
+                            <div class="pt-4 mt-auto border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs text-slate-500"><i class="fa-regular fa-clock text-akesis-700 mr-1"></i> ${doc.experiencia || 'Experiencia avalada'}</span>
+                                <button onclick="router('profile', '${doc.id}')" class="inline-flex items-center space-x-1.5 text-xs font-bold text-akesis-700 hover:text-akesis-800 bg-akesis-50 hover:bg-akesis-100 px-4 py-2 rounded-xl transition">
+                                    <span>Ver perfil</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            // Select de especialidades en contacto
+            const select = document.getElementById('contact-specialty-select');
+            select.innerHTML = '<option value="">Seleccionar especialidad</option>';
+            specialists.forEach(s => {
+                select.innerHTML += `<option value="${s.especialidad}">${s.especialidad} - ${s.nombre}</option>`;
+            });
+        }
+
+        // --- RENDERIZADO PERFIL PÚBLICO INDIVIDUAL ---
+        function renderPublicProfile(docId) {
+            const specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+            const doc = specialists.find(s => s.id === docId);
+            const container = document.getElementById('profile-detail-container');
+
+            if (!doc || !doc.activo) {
+                container.innerHTML = `<div class="text-center py-20"><h3 class="text-xl font-bold text-slate-700">El profesional no se encuentra disponible o no existe.</h3><button onclick="router('public-home')" class="mt-4 bg-akesis-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold">Volver al inicio</button></div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-akesis-900 to-akesis-800 p-8 sm:p-12 text-white grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-4 flex justify-center">
+                            <img src="${doc.fotografia || 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600'}" alt="${doc.nombre}" class="w-48 h-48 rounded-2xl object-cover border-4 border-white/20 shadow-2xl">
+                        </div>
+                        <div class="md:col-span-8 space-y-3">
+                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-emerald-500/30">
+                                ${doc.especialidad}
+                            </span>
+                            <h1 class="text-3xl sm:text-4xl font-bold">${doc.nombre}</h1>
+                            <p class="text-akesis-100 font-medium">${doc.subespecialidad || 'Especialista en ' + doc.especialidad}</p>
+                            <p class="text-xs text-slate-300"><i class="fa-solid fa-briefcase mr-1.5 text-emerald-400">></i> Experiencia: ${doc.experiencia || 'No especificada'}</p>
+                        </div>
+                    </div>
+                    <div class="p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
+                        <div class="lg:col-span-2 space-y-8">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Biografía Profesional</h3>
+                                <p class="text-slate-600 leading-relaxed">${doc.biografia || 'Sin biografía detallada registrada.'}</p>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Servicios Ofrecidos</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${doc.servicios ? doc.servicios.split(',').map(s => `<span class="bg-slate-100 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold">${s.trim()}</span>`).join('') : '<span class="text-sm text-slate-400">No especificados</span>'}
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Horarios de Atención</h3>
+                                <p class="text-slate-600 text-sm bg-slate-50 p-4 rounded-xl border border-slate-100"><i class="fa-regular fa-clock text-akesis-700 mr-2"></i> ${doc.horarios || 'Horario sujeto a cita previa'}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                                <h3 class="text-md font-bold text-slate-900 border-b border-slate-200 pb-3">Contacto Directo</h3>
+                                <div class="space-y-3 text-sm text-slate-600">
+                                    <p><i class="fa-solid fa-phone w-6 text-akesis-700"></i> ${doc.telefono || 'No proporcionado'}</p>
+                                    <p><i class="fa-brands fa-whatsapp w-6 text-akesis-700"></i> ${doc.whatsapp || 'No proporcionado'}</p>
+                                    <p><i class="fa-solid fa-envelope w-6 text-akesis-700"></i> ${doc.correo || 'No proporcionado'}</p>
+                                </div>
+                                <a href="https://wa.me/${doc.whatsapp ? doc.whatsapp.replace(/[^0-9]/g, '') : ''}" target="_blank" class="block text-center w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition text-sm shadow-md">
+                                    <i class="fa-brands fa-whatsapp mr-1.5"></i> Agendar por WhatsApp
+                                </a>
+                            </div>
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Cédula y Regulatorios</h3>
+                                <div class="text-xs space-y-1.5 text-slate-600">
+                                    <p><strong>Cédula:</strong> ${doc.cedula || 'Pendiente'}</p>
+                                    <p><strong>Aviso de Funcionamiento:</strong> ${doc.avisoFunc || 'Pendiente'}</p>
+                                    <p><strong>Permiso Publicidad:</strong> ${doc.permisoPub || 'Pendiente'}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- AUTENTICACIÓN ---
+        function handleLogin(event) {
+            event.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value.trim();
+            const errorDiv = document.getElementById('login-error');
+            errorDiv.classList.add('hidden');
+
+            if (u === 'admin' && p === 'admin2026') {
+                currentUser = { role: 'master', username: 'admin' };
+                localStorage.setItem('akesis_current_user', JSON.stringify(currentUser));
+                router('master');
+                return;
+            }
+
+            const specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+            const found = specialists.find(s => s.username === u && s.password === p);
+
+            if (found) {
+                currentUser = { role: 'doctor', id: found.id, username: found.username };
+                localStorage.setItem('akesis_current_user', JSON.stringify(currentUser));
+                router('doctor');
+            } else {
+                errorDiv.textContent = "Usuario o contraseña incorrectos.";
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('akesis_current_user');
+            router('public-home');
+        }
+
+        // --- PANEL MASTER ---
+        function renderMasterDashboard() {
+            const specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+            
+            let active = specialists.filter(s => s.activo).length;
+            let inactive = specialists.filter(s => !s.activo).length;
+            let complete = specialists.filter(s => s.cedula && s.fotografia && s.biografia).length;
+            let pending = specialists.length - complete;
+
+            document.getElementById('stat-total').textContent = specialists.length;
+            document.getElementById('stat-active').textContent = active;
+            document.getElementById('stat-inactive').textContent = inactive;
+            document.getElementById('stat-complete').textContent = complete;
+            document.getElementById('stat-pending').textContent = pending;
+
+            const tbody = document.getElementById('master-specialists-table');
+            tbody.innerHTML = '';
+
+            if (specialists.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400">No hay especialistas registrados.</td></tr>`;
+                return;
+            }
+
+            specialists.forEach(doc => {
+                const isComplete = doc.cedula && doc.fotografia && doc.biografia;
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/80 transition";
+                tr.innerHTML = `
+                    <td class="py-4 px-6 flex items-center space-x-3">
+                        <img src="${doc.fotografia || 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=200'}" class="w-10 h-10 rounded-xl object-cover border">
+                        <span class="font-bold text-slate-900">${doc.nombre}</span>
+                    </td>
+                    <td class="py-4 px-6 text-slate-600">${doc.especialidad}</td>
+                    <td class="py-4 px-6 font-mono text-xs text-slate-500">${doc.username}</td>
+                    <td class="py-4 px-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${doc.activo ? 'bg-emerald-50 text-akesis-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">
+                            ${doc.activo ? 'Activo' : 'Inactivo'}
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${isComplete ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
+                            ${isComplete ? 'Completo' : 'Pendiente'}
+                        </span>
+                    </td>
+                    <td class="py-4 px-6 text-right space-x-2">
+                        <button onclick="router('profile', '${doc.id}')" title="Ver perfil público" class="text-slate-400 hover:text-akesis-700"><i class="fa-solid fa-eye"></i></button>
+                        <button onclick="editSpecialist('${doc.id}')" title="Editar" class="text-slate-400 hover:text-blue-600"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="toggleSpecialistStatus('${doc.id}')" title="Activar/Desactivar" class="text-slate-400 hover:text-amber-600"><i class="fa-solid fa-power-off"></i></button>
+                        <button onclick="deleteSpecialist('${doc.id}')" title="Eliminar" class="text-slate-400 hover:text-red-600"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Modales Master
+        function openSpecialistModal(id = null) {
+            document.getElementById('modal-specialist').classList.remove('hidden');
+            document.getElementById('form-specialist').reset();
+            document.getElementById('spec-edit-id').value = '';
+            document.getElementById('modal-specialist-title').textContent = "Nuevo Especialista";
+        }
+
+        function closeSpecialistModal() {
+            document.getElementById('modal-specialist').classList.add('hidden');
+        }
+
+        function editSpecialist(id) {
+            const specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+            const doc = specialists.find(s => s.id === id);
+            if (!doc) return;
+
+            document.getElementById('modal-specialist').classList.remove('hidden');
+            document.getElementById('modal-specialist-title').textContent = "Editar Especialista";
+            document.getElementById('spec-edit-id').value = doc.id;
+            document.getElementById('spec-nombre').value = doc.nombre;
+            document.getElementById('spec-especialidad').value = doc.especialidad;
+            document.getElementById('spec-subespecialidad').value = doc.subespecialidad || '';
+            document.getElementById('spec-username').value = doc.username;
+            document.getElementById('spec-password').value = doc.password;
+            document.getElementById('spec-fotografia').value = doc.fotografia || '';
+            document.getElementById('spec-activo').checked = doc.activo;
+        }
+
+        function saveSpecialist(event) {
+            event.preventDefault();
+            const id = document.getElementById('spec-edit-id').value;
+            let specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+
+            const data = {
+                nombre: document.getElementById('spec-nombre').value,
+                especialidad: document.getElementById('spec-especialidad').value,
+                subespecialidad: document.getElementById('spec-subespecialidad').value,
+                username: document.getElementById('spec-username').value,
+                password: document.getElementById('spec-password').value,
+                fotografia: document.getElementById('spec-fotografia').value,
+                activo: document.getElementById('spec-activo').checked
+            };
+
+            if (id) {
+                specialists = specialists.map(s => s.id === id ? { ...s, ...data } : s);
+            } else {
+                data.id = 'spec_' + Date.now();
+                data.isTempPassword = true;
+                data.biografia = '';
+                data.experiencia = '';
+                data.cedula = '';
+                data.avisoFunc = '';
+                data.permisoPub = '';
+                data.servicios = '';
+                data.horarios = '';
+                data.telefono = '';
+                data.whatsapp = '';
+                data.correo = '';
+                data.infoAdicional = '';
+                specialists.push(data);
+            }
+
+            localStorage.setItem('akesis_specialists', JSON.stringify(specialists));
+            closeSpecialistModal();
+            renderMasterDashboard();
+        }
+
+        function toggleSpecialistStatus(id) {
+            let specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+            specialists = specialists.map(s => s.id === id ? { ...s, activo: !s.activo } : s);
+            localStorage.setItem('akesis_specialists', JSON.stringify(specialists));
+            renderMasterDashboard();
+        }
+
+        function deleteSpecialist(id) {
+            if (confirm("¿Estás seguro de eliminar este especialista y su usuario?")) {
+                let specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+                specialists = specialists.filter(s => s.id !== id);
+                localStorage.setItem('akesis_specialists', JSON.stringify(specialists));
+                renderMasterDashboard();
+            }
+        }
+
+        function openClinicConfigModal() {
+            const clinic = JSON.parse(localStorage.getItem('akesis_clinic'));
+            document.getElementById('cfg-nombre').value = clinic.name;
+            document.getElementById('cfg-descripcion').value = clinic.description;
+            document.getElementById('cfg-direccion').value = clinic.address;
+            document.getElementById('cfg-telefono').value = clinic.phone;
+            document.getElementById('cfg-correo').value = clinic.email;
+            document.getElementById('modal-clinic').classList.remove('hidden');
+        }
+
+        function closeClinicConfigModal() {
+            document.getElementById('modal-clinic').classList.add('hidden');
+        }
+
+        function saveClinicConfig(event) {
+            event.preventDefault();
+            const clinic = {
+                name: document.getElementById('cfg-nombre').value,
+                description: document.getElementById('cfg-descripcion').value,
+                address: document.getElementById('cfg-direccion').value,
+                phone: document.getElementById('cfg-telefono').value,
+                email: document.getElementById('cfg-correo').value
+            };
+            localStorage.setItem('akesis_clinic', JSON.stringify(clinic));
+            closeClinicConfigModal();
+            alert("Información general de la clínica actualizada con éxito.");
+        }
+
+        // --- PANEL MÉDICO ---
+        function renderDoctorPanel() {
+            const specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+            const doc = specialists.find(s => s.id === currentUser.id);
+
+            if (!doc) return;
+
+            document.getElementById('doctor-top-name').textContent = doc.nombre;
+            document.getElementById('doctor-top-spec').textContent = doc.especialidad;
+            document.getElementById('doctor-top-avatar').innerHTML = doc.fotografia ? `<img src="${doc.fotografia}" class="w-full h-full object-cover">` : doc.nombre.charAt(0);
+
+            if (doc.isTempPassword) {
+                document.getElementById('doctor-temp-password-banner').classList.remove('hidden');
+            } else {
+                document.getElementById('doctor-temp-password-banner').classList.add('hidden');
+            }
+
+            document.getElementById('doc-nombre').value = doc.nombre || '';
+            document.getElementById('doc-especialidad').value = doc.especialidad || '';
+            document.getElementById('doc-subespecialidad').value = doc.subespecialidad || '';
+            document.getElementById('doc-experiencia').value = doc.experiencia || '';
+            document.getElementById('doc-fotografia').value = doc.fotografia || '';
+            document.getElementById('doc-biografia').value = doc.biografia || '';
+            document.getElementById('doc-cedula').value = doc.cedula || '';
+            document.getElementById('doc-aviso-func').value = doc.avisoFunc || '';
+            document.getElementById('doc-permiso-pub').value = doc.permisoPub || '';
+            document.getElementById('doc-servicios').value = doc.servicios || '';
+            document.getElementById('doc-horarios').value = doc.horarios || '';
+            document.getElementById('doc-telefono').value = doc.telefono || '';
+            document.getElementById('doc-whatsapp').value = doc.whatsapp || '';
+            document.getElementById('doc-correo').value = doc.correo || '';
+            document.getElementById('doc-info-adicional').value = doc.infoAdicional || '';
+        }
+
+        function saveDoctorProfile(event) {
+            event.preventDefault();
+            let specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+
+            specialists = specialists.map(s => {
+                if (s.id === currentUser.id) {
+                    return {
+                        ...s,
+                        nombre: document.getElementById('doc-nombre').value,
+                        especialidad: document.getElementById('doc-especialidad').value,
+                        subespecialidad: document.getElementById('doc-subespecialidad').value,
+                        experiencia: document.getElementById('doc-experiencia').value,
+                        fotografia: document.getElementById('doc-fotografia').value,
+                        biografia: document.getElementById('doc-biografia').value,
+                        cedula: document.getElementById('doc-cedula').value,
+                        avisoFunc: document.getElementById('doc-aviso-func').value,
+                        permisoPub: document.getElementById('doc-permiso-pub').value,
+                        servicios: document.getElementById('doc-servicios').value,
+                        horarios: document.getElementById('doc-horarios').value,
+                        telefono: document.getElementById('doc-telefono').value,
+                        whatsapp: document.getElementById('doc-whatsapp').value,
+                        correo: document.getElementById('doc-correo').value,
+                        infoAdicional: document.getElementById('doc-info-adicional').value
+                    };
+                }
+                return s;
+            });
+
+            localStorage.setItem('akesis_specialists', JSON.stringify(specialists));
+            alert("Perfil profesional actualizado correctamente. Los cambios ya se reflejan en el sitio público.");
+            renderDoctorPanel();
+        }
+
+        function openPasswordModal() {
+            document.getElementById('modal-password').classList.remove('hidden');
+        }
+
+        function closePasswordModal() {
+            document.getElementById('modal-password').classList.add('hidden');
+        }
+
+        function updateDoctorPassword(event) {
+            event.preventDefault();
+            const newPass = document.getElementById('new-password-input').value;
+            let specialists = JSON.parse(localStorage.getItem('akesis_specialists'));
+
+            specialists = specialists.map(s => {
+                if (s.id === currentUser.id) {
+                    return { ...s, password: newPass, isTempPassword: false };
+                }
+                return s;
+            });
+
+            localStorage.setItem('akesis_specialists', JSON.stringify(specialists));
+            closePasswordModal();
+            alert("Contraseña actualizada con éxito.");
+            renderDoctorPanel();
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert("¡Solicitud enviada con éxito! Nos pondremos en contacto contigo a la brevedad.");
+            event.target.reset();
+        }
+
+        // Inicialización al cargar la aplicación
+        window.addEventListener('DOMContentLoaded', () => {
+            if (currentUser) {
+                if (currentUser.role === 'master') router('master');
+                else router('doctor');
+            } else {
+                router('public-home');
+            }
+        });
+    </script>
+</body>
+</html>
